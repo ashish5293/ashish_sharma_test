@@ -1,0 +1,37 @@
+# Personal tracking data
+experiments/active/*
+!experiments/active/.gitkeep
+experiments/completed/*
+!experiments/completed/.gitkeep
+
+# Personal notes
+personal-notes/
+private-data/
+
+# Temporary files
+*.tmp
+*.temp
+~*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Spreadsheet backups
+~$*.xlsx
+~$*.csv
+
+# Personal screenshots
+screenshots/
+profile-photos/
+
+# Sensitive data
+api-keys.txt
+credentials.txt
