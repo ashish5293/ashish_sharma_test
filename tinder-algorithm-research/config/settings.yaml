@@ -1,0 +1,164 @@
+# ==========================================================================
+# Tinder Algorithm Optimization Research Framework - Configuration
+# ==========================================================================
+# Adjust these settings to calibrate the research models.
+# All weights and thresholds are hypothesised values that should be
+# refined through experimentation.
+
+framework:
+  version: "1.0.0"
+  description: "Tinder Algorithm Optimization Research Framework (Male Profiles)"
+  data_directory: "./data"
+  output_directory: "./output"
+  log_level: "INFO"
+
+# --------------------------------------------------------------------------
+# Desirability scoring model weights
+# --------------------------------------------------------------------------
+scoring:
+  desirability_weights:
+    profile_quality: 0.15
+    photo_quality: 0.20
+    bio_quality: 0.05
+    behavioral_score: 0.15
+    interaction_success: 0.20
+    trust_credibility: 0.05
+    activity_consistency: 0.10
+    popularity_momentum: 0.10
+
+  elo:
+    initial_rating: 1000
+    k_factor: 32
+    new_account_boost: 200
+    boost_decay_days: 14
+
+  tier_thresholds:
+    tier_1_low: [0.0, 0.15]
+    tier_2_below_avg: [0.15, 0.35]
+    tier_3_average: [0.35, 0.55]
+    tier_4_above_avg: [0.55, 0.75]
+    tier_5_high: [0.75, 0.90]
+    tier_6_top: [0.90, 1.0]
+
+# --------------------------------------------------------------------------
+# Photo scoring parameters
+# --------------------------------------------------------------------------
+photos:
+  optimal_count: 6
+  min_competitive_count: 3
+  max_freshness_days: 90
+  weights:
+    count_score: 0.15
+    quality_avg: 0.25
+    first_photo_quality: 0.20
+    diversity: 0.15
+    clear_face: 0.15
+    freshness: 0.10
+
+# --------------------------------------------------------------------------
+# Bio scoring parameters
+# --------------------------------------------------------------------------
+bio:
+  optimal_length_words: [20, 80]
+  spam_penalty: -0.30
+  weights:
+    has_bio: 0.20
+    length_optimal: 0.15
+    readability: 0.15
+    humor: 0.15
+    originality: 0.15
+    conversation_hooks: 0.10
+    positive_sentiment: 0.10
+
+# --------------------------------------------------------------------------
+# Behavioral thresholds
+# --------------------------------------------------------------------------
+behavior:
+  swipe:
+    optimal_right_ratio: [0.25, 0.50]
+    mass_swipe_threshold: 0.85
+    min_eval_time_seconds: 1.5
+    mass_swiping_penalty: -0.40
+
+  usage:
+    optimal_sessions_per_day: [2, 5]
+    optimal_session_minutes: [5, 20]
+    inactivity_penalty_hours: 72
+    binge_threshold_minutes: 45
+
+  messaging:
+    optimal_first_msg_delay_minutes: [5, 360]
+    optimal_response_minutes: [5, 120]
+    min_message_length: 15
+    optimal_message_length: [20, 100]
+
+# --------------------------------------------------------------------------
+# Boost and penalty settings
+# --------------------------------------------------------------------------
+boosts:
+  new_account:
+    magnitude: 0.40
+    duration_days: 7
+  verification_complete:
+    magnitude: 0.15
+    duration_days: 3
+  new_photos:
+    magnitude: 0.20
+    duration_days: 5
+  profile_refresh:
+    magnitude: 0.25
+    duration_days: 5
+  travel_location:
+    magnitude: 0.30
+    duration_days: 3
+  premium:
+    magnitude: 0.15
+    duration_days: 0  # ongoing
+
+penalties:
+  mass_swiping:
+    magnitude: -0.30
+    duration_days: 7
+  spam_messaging:
+    magnitude: -0.40
+    duration_days: 14
+  frequent_resets:
+    magnitude: -0.50
+    duration_days: 30
+  excessive_edits:
+    magnitude: -0.15
+    duration_days: 5
+  long_inactivity:
+    magnitude: -0.20
+    duration_days: 7
+  high_unmatch_report:
+    magnitude: -0.45
+    duration_days: 14
+
+# --------------------------------------------------------------------------
+# Marketplace dynamics
+# --------------------------------------------------------------------------
+marketplace:
+  default_gender_ratio_m_to_f: 2.5
+  seasonal_multipliers:
+    january: 1.25
+    february: 1.30
+    march: 1.10
+    april: 1.05
+    may: 1.00
+    june: 1.00
+    july: 0.95
+    august: 0.95
+    september: 1.15
+    october: 1.10
+    november: 1.05
+    december: 1.20
+
+# --------------------------------------------------------------------------
+# Experiment defaults
+# --------------------------------------------------------------------------
+experiments:
+  default_duration_days: 7
+  min_sample_size: 100
+  significance_level: 0.05
+  minimum_effect_size: 0.05
